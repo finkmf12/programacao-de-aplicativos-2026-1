@@ -1,2 +1,3 @@
 Finalizado, apliquei todos os arquivos e commits depois das correções...
 
+## TODOS ARQUIVOS REVISADOS E UTILIZADOS DAS AULAS PROFESSOR HENRIQUE !!!! SE TER ALGUM ERRO AVISAR!!
