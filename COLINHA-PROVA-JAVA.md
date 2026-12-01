@@ -507,3 +507,305 @@ public class Exemplo {
 ---
 
 **Lembrete:** esta é uma revisão organizada dos principais assuntos de Java associados às atividades e dúvidas trabalhadas no período. Confira também os códigos das aulas no repositório, pois o enunciado da prova pode cobrar detalhes específicos deles.
+
+
+---
+
+# 21. Exercício JAVACAR — resolução para estudo
+
+## O que o exercício pede
+
+O sistema terá duas classes:
+
+- `Carro`: guarda os dados do veículo e calcula a depreciação.
+- `Revendedora`: guarda vários carros em um `ArrayList` e faz as pesquisas.
+
+A taxa é de 7% ao ano para carros fabricados antes de 2016 e 5% ao ano para carros fabricados a partir de 2016. Como os preços são valores de 2026, a fórmula para um ano futuro é:
+
+```
+preço futuro = preço de 2026 * (1 - taxa) ^ (ano futuro - 2026)
+```
+
+## Classe Carro.java
+
+```java
+import java.time.LocalDate;
+
+public class Carro {
+    private String marca;
+    private String modelo;
+    private String placa;
+    private int ano;
+    private double preco;
+    private LocalDate dataAquisicao;
+
+    public Carro(String marca, String modelo, String placa,
+                 int ano, double preco, LocalDate dataAquisicao) {
+        setMarca(marca);
+        setModelo(modelo);
+        setPlaca(placa);
+        setAno(ano);
+        setPreco(preco);
+        setDataAquisicao(dataAquisicao);
+    }
+
+    public String getMarca() {
+        return marca;
+    }
+
+    public void setMarca(String marca) {
+        if (marca == null || marca.isBlank()) {
+            throw new IllegalArgumentException("Marca inválida");
+        }
+        this.marca = marca;
+    }
+
+    public String getModelo() {
+        return modelo;
+    }
+
+    public void setModelo(String modelo) {
+        if (modelo == null || modelo.isBlank()) {
+            throw new IllegalArgumentException("Modelo inválido");
+        }
+        this.modelo = modelo;
+    }
+
+    public String getPlaca() {
+        return placa;
+    }
+
+    public void setPlaca(String placa) {
+        if (placa == null || placa.isBlank()) {
+            throw new IllegalArgumentException("Placa inválida");
+        }
+        this.placa = placa.trim().toUpperCase();
+    }
+
+    public int getAno() {
+        return ano;
+    }
+
+    public void setAno(int ano) {
+        if (ano <= 0 || ano > LocalDate.now().getYear()) {
+            throw new IllegalArgumentException("Ano do carro inválido");
+        }
+        this.ano = ano;
+    }
+
+    public double getPreco() {
+        return preco;
+    }
+
+    public void setPreco(double preco) {
+        if (preco < 0) {
+            throw new IllegalArgumentException("Preço não pode ser negativo");
+        }
+        this.preco = preco;
+    }
+
+    public LocalDate getDataAquisicao() {
+        return dataAquisicao;
+    }
+
+    public void setDataAquisicao(LocalDate dataAquisicao) {
+        if (dataAquisicao == null) {
+            throw new IllegalArgumentException("Data de aquisição obrigatória");
+        }
+        this.dataAquisicao = dataAquisicao;
+    }
+
+    public double calcularDepreciacao(int anoFuturo) {
+        int anoAtual = LocalDate.now().getYear();
+
+        if (anoFuturo <= anoAtual) {
+            throw new IllegalArgumentException(
+                "O ano informado deve ser futuro"
+            );
+        }
+
+        double taxa;
+        if (ano < 2016) {
+            taxa = 0.07;
+        } else {
+            taxa = 0.05;
+        }
+
+        int quantidadeAnos = anoFuturo - anoAtual;
+
+        return preco * Math.pow(1 - taxa, quantidadeAnos);
+    }
+
+    @Override
+    public String toString() {
+        return "Marca: " + marca
+            + " | Modelo: " + modelo
+            + " | Placa: " + placa
+            + " | Ano: " + ano
+            + " | Preço: R$ " + preco
+            + " | Aquisição: " + dataAquisicao;
+    }
+}
+```
+
+## Classe Revendedora.java
+
+```java
+import java.util.ArrayList;
+
+public class Revendedora {
+    private ArrayList<Carro> carros;
+
+    public Revendedora() {
+        carros = new ArrayList<>();
+    }
+
+    public void adicionarCarro(Carro carro) {
+        if (carro == null) {
+            throw new IllegalArgumentException("Carro não pode ser nulo");
+        }
+        carros.add(carro);
+    }
+
+    // Procura um carro pela placa. Retorna null se não encontrar.
+    public Carro buscarPorPlaca(String placa) {
+        for (Carro carro : carros) {
+            if (carro.getPlaca().equalsIgnoreCase(placa)) {
+                return carro;
+            }
+        }
+        return null;
+    }
+
+    // Retorna o carro mais caro do ano informado.
+    public Carro buscarMaisCaroDoAno(int ano) {
+        Carro maisCaro = null;
+
+        for (Carro carro : carros) {
+            if (carro.getAno() == ano) {
+                if (maisCaro == null ||
+                    carro.getPreco() > maisCaro.getPreco()) {
+                    maisCaro = carro;
+                }
+            }
+        }
+
+        return maisCaro;
+    }
+
+    // Retorna carros da marca com preço entre mínimo e máximo.
+    public ArrayList<Carro> buscarPorMarcaEPreco(
+            String marca, double minimo, double maximo) {
+
+        if (marca == null || minimo > maximo) {
+            throw new IllegalArgumentException("Pesquisa inválida");
+        }
+
+        ArrayList<Carro> resultado = new ArrayList<>();
+
+        for (Carro carro : carros) {
+            boolean mesmaMarca =
+                carro.getMarca().equalsIgnoreCase(marca);
+
+            boolean dentroDoPreco =
+                carro.getPreco() >= minimo &&
+                carro.getPreco() <= maximo;
+
+            if (mesmaMarca && dentroDoPreco) {
+                resultado.add(carro);
+            }
+        }
+
+        return resultado;
+    }
+}
+```
+
+## Classe Main.java — teste do programa
+
+```java
+import java.time.LocalDate;
+import java.util.ArrayList;
+
+public class Main {
+    public static void main(String[] args) {
+        Revendedora loja = new Revendedora();
+
+        loja.adicionarCarro(new Carro(
+            "Volkswagen", "Gol", "FTX2A45", 2010,
+            21000, LocalDate.of(2025, 3, 14)
+        ));
+
+        loja.adicionarCarro(new Carro(
+            "Chevrolet", "Onix", "JKM9B12", 2015,
+            38000, LocalDate.of(2025, 11, 29)
+        ));
+
+        loja.adicionarCarro(new Carro(
+            "Honda", "Civic", "LPR4C67", 2010,
+            34000, LocalDate.of(2024, 6, 7)
+        ));
+
+        loja.adicionarCarro(new Carro(
+            "Chevrolet", "Cruze", "QWE7D89", 2019,
+            79000, LocalDate.of(2026, 1, 18)
+        ));
+
+        loja.adicionarCarro(new Carro(
+            "Volkswagen", "Polo", "ZTR1F23", 2019,
+            58000, LocalDate.of(2025, 8, 25)
+        ));
+
+        // 1. Buscar pela placa
+        Carro encontrado = loja.buscarPorPlaca("FTX2A45");
+        if (encontrado != null) {
+            System.out.println("Carro encontrado: " + encontrado);
+        } else {
+            System.out.println("Carro não encontrado");
+        }
+
+        // 2. Carro mais caro fabricado em 2019
+        Carro caro = loja.buscarMaisCaroDoAno(2019);
+        if (caro != null) {
+            System.out.println("Mais caro de 2019: " + caro);
+        } else {
+            System.out.println("Nenhum carro desse ano");
+        }
+
+        // 3. Chevrolet entre R$ 30.000 e R$ 80.000
+        ArrayList<Carro> resultado =
+            loja.buscarPorMarcaEPreco("Chevrolet", 30000, 80000);
+
+        for (Carro carro : resultado) {
+            System.out.println(carro);
+        }
+
+        // 4. Calcular depreciação para um ano futuro
+        try {
+            double valorFuturo = encontrado.calcularDepreciacao(2028);
+            System.out.println("Valor em 2028: R$ " + valorFuturo);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+```
+
+## Entenda os pontos que podem cair
+
+| Recurso | Para que serve neste exercício |
+|---|---|
+| `private` | proteger os atributos do carro |
+| Construtor | preencher os dados ao criar um carro |
+| Getters e setters | consultar e validar os atributos |
+| `ArrayList<Carro>` | guardar vários carros |
+| `for-each` | percorrer todos os carros |
+| `equalsIgnoreCase()` | comparar textos sem diferenciar maiúsculas |
+| `LocalDate` | guardar a data de aquisição |
+| `Math.pow()` | calcular a potência da fórmula de juros compostos |
+| `throw` | lançar uma exceção quando o ano não é futuro |
+| `toString()` | mostrar os dados do carro |
+
+**Atenção à depreciação:** o método usa o ano atual do computador como referência. Como o enunciado informa que os preços são de 2026, em uma execução durante 2026 o cálculo considera os anos entre 2026 e o ano futuro informado.
+
+**Como testar:** crie os três arquivos (`Carro.java`, `Revendedora.java` e `Main.java`) no mesmo projeto Java e execute a classe `Main`. Cada classe pública deve ficar em seu próprio arquivo.
