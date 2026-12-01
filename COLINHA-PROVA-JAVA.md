@@ -1,4 +1,73 @@
-# Colinha de Revisão — Programação de Aplicativos (Java)
+Avaliação 2 – Prática
+Você foi contratado pela JAVACAR, uma revendedora que precisa de um sistema para auxiliar seus vendedores a encontrarem rapidamente carros com características desejadas pelos compradores.
+Implemente um programa para auxiliar a revendedora JAVACAR a localizar em seu pátio os carros com características desejadas pelos compradores.
+Para testar a classe Carro a partir da classe principal, sugere-se o armazenamento do seguinte conjunto de carros. Cada carro possui as informações abaixo:
+Marca Modelo Placa Ano Preço Data de Aquisição
+Volkswagen
+Gol
+FTX2A45
+2010
+R$ 21.000
+14/03/2025
+Chevrolet
+Onix
+JKM9B12
+2015
+R$ 38.000
+29/11/2025
+Honda
+Civic
+LPR4C67
+2010
+R$ 34.000
+07/06/2024
+Chevrolet
+Cruze
+QWE7D89
+2019
+R$ 79.000
+18/01/2026
+Volkswagen
+Polo
+ZTR1F23
+2019
+R$ 58.000
+25/08/2025
+Sinta-se livre para remover ou adicionar outros carros, se desejar.
+Na classe Revendedora:
+Faça métodos para obter:
+•
+Um carro a partir de sua placa, retornando null caso o carro não exista
+•
+O carro mais caro de um determinado ano
+•
+Todos os carros de uma determinada marca, cujo preço esteja entre um intervalo de X e Y
+Na classe Carro:
+Assumindo que os preços informados correspondem ao valor dos carros no ano de 2026, implemente um método para calcular a depreciação do preço de um carro até um ano futuro.
+A depreciação deve ser calculada utilizando a fórmula de juros compostos: https://brasilescola.uol.com.br/matematica/juros-compostos.htm
+Considerando que:
+•
+Carros fabricados antes de 2016: depreciação de 7% ao ano
+•
+Carros fabricados a partir de 2016: depreciação de 5% ao ano
+Atenção: lance uma exceção caso o ano informado seja anterior ou igual ao ano atual
+Para tanto, faz-se necessário o desenvolvimento dos seguintes conceitos:
+•
+Encapsulamento
+•
+Métodos getters e setters dos atributos da classe (com validações)
+•
+Método construtor
+•
+Método toString
+•
+Tratamento de exceção
+•
+Relacionamento entre objetos
+•
+Array List
+•
+LocalDate# Colinha de Revisão — Programação de Aplicativos (Java)
 
 > Material de consulta e revisão das atividades realizadas entre agosto e novembro. Use os exemplos para entender a lógica e adapte os nomes das classes e variáveis conforme cada exercício.
 
